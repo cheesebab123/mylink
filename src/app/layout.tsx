@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://my-link-wheat.vercel.app"),
+  metadataBase: new URL("https://mylink-omega-rosy.vercel.app"),
   title: {
     default: "MyLink - 나만의 링크 모음 & 프로필",
     template: "%s | MyLink",
@@ -32,10 +32,13 @@ export const metadata: Metadata = {
     "클릭통계",
   ],
   authors: [{ name: "MyLink" }],
+  verification: {
+    google: "googleb05adc90e199b28b",
+  },
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    url: "https://my-link-wheat.vercel.app",
+    url: "https://mylink-omega-rosy.vercel.app",
     title: "MyLink - 나만의 링크 모음 & 프로필",
     description:
       "나만의 개성 있는 링크 인 바이오 페이지를 만들고 클릭 통계를 확인하세요.",

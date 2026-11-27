@@ -3,4 +3,4 @@ Allow: /
 Disallow: /mypage
 Disallow: /stats
 
-Sitemap: https://my-link-wheat.vercel.app/sitemap.xml
+Sitemap: https://mylink-omega-rosy.vercel.app/sitemap.xml
