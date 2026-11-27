@@ -34,6 +34,9 @@ export const metadata: Metadata = {
   authors: [{ name: "MyLink" }],
   verification: {
     google: "googleb05adc90e199b28b",
+    other: {
+      "naver-site-verification": "dea27a07ab58b707bdd633e1b5a9ceeab0834787",
+    },
   },
   openGraph: {
     type: "website",
