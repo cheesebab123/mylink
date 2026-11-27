@@ -86,7 +86,7 @@ export function ProfileHeader({ profile, theme }: ProfileHeaderProps) {
       {profile.bio && (
         <p
           className={cn(
-            "text-[15px] leading-relaxed transition-colors",
+            "text-[14px] sm:text-[15px] leading-relaxed transition-colors keep-all break-keep whitespace-pre-line",
             theme === "toss" && "text-[#4E5968] font-normal",
             theme === "neobrutalism" && "text-zinc-900 font-semibold",
             theme === "glass" && "text-slate-300 font-normal"
