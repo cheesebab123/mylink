@@ -15,24 +15,24 @@ export function ThemeSwitcher({ currentTheme, onThemeChange }: ThemeSwitcherProp
     {
       id: "toss",
       label: "토스",
-      icon: <span className="font-bold text-xs text-[#3182F6]">TDS</span>,
+      icon: <span className="font-bold text-[10px] sm:text-xs text-[#3182F6] leading-none shrink-0">TDS</span>,
     },
     {
       id: "neobrutalism",
       label: "네오",
-      icon: <Box className="w-3.5 h-3.5" />,
+      icon: <Box className="w-3.5 h-3.5 shrink-0" />,
     },
     {
       id: "glass",
       label: "글래스",
-      icon: <Moon className="w-3.5 h-3.5 text-cyan-400" />,
+      icon: <Moon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />,
     },
   ];
 
   return (
     <div
       className={cn(
-        "inline-flex items-center p-1 rounded-2xl transition-all",
+        "inline-flex items-center p-0.5 sm:p-1 rounded-2xl transition-all shrink-0 whitespace-nowrap",
         currentTheme === "toss" && "bg-[#F2F4F6] border border-[#E5E8EB]",
         currentTheme === "neobrutalism" && "bg-white border-2 border-black shadow-[2px_2px_0px_#000] rounded-xl",
         currentTheme === "glass" && "bg-white/10 border border-white/20 backdrop-blur-md shadow-[0_0_15px_rgba(0,0,0,0.5)]"
@@ -46,11 +46,11 @@ export function ThemeSwitcher({ currentTheme, onThemeChange }: ThemeSwitcherProp
             type="button"
             onClick={() => onThemeChange(t.id)}
             className={cn(
-              "flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-xl transition-all cursor-pointer",
+              "inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 leading-none select-none",
               // Toss Theme Styles
               currentTheme === "toss" &&
                 (isActive
-                  ? "bg-white text-[#191F28] shadow-sm font-bold"
+                  ? "bg-white text-[#191F28] shadow-xs font-bold"
                   : "text-[#6B7684] hover:text-[#191F28] hover:bg-white/50"),
               // Neobrutalism Theme Styles
               currentTheme === "neobrutalism" &&
@@ -66,7 +66,7 @@ export function ThemeSwitcher({ currentTheme, onThemeChange }: ThemeSwitcherProp
             title={`${t.label} 테마로 변경`}
           >
             {t.icon}
-            <span>{t.label}</span>
+            <span className="whitespace-nowrap shrink-0">{t.label}</span>
           </button>
         );
       })}
