@@ -5,6 +5,7 @@ import { ThemeType } from "@/types";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import Link from "next/link";
 import { Share2, Link2, User } from "lucide-react";
+import { UserProfileMenu } from "./UserProfileMenu";
 import { cn } from "@/lib/utils";
 
 interface TopBarProps {
@@ -59,25 +60,11 @@ export function TopBar({
         )}
 
         {showMyPageBtn && (
-          <Link
-            href="/mypage"
-            aria-label="마이페이지로 이동"
-            title="마이페이지 (링크 관리)"
-            className={cn(
-              "w-9 h-9 flex items-center justify-center transition-all cursor-pointer font-bold text-sm",
-              // Toss
-              theme === "toss" &&
-                "rounded-full bg-[#E8F3FF] text-[#3182F6] hover:bg-[#D4E8FF] tds-pressable",
-              // Neobrutalism
-              theme === "neobrutalism" &&
-                "rounded-lg border-2 border-black bg-[#FEF08A] text-black shadow-[2px_2px_0px_#000] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-none",
-              // Glass
-              theme === "glass" &&
-                "rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 hover:text-white hover:bg-cyan-500/30 shadow-[0_0_10px_rgba(6,182,212,0.3)] backdrop-blur-md"
-            )}
-          >
-            <User className="w-4 h-4" />
-          </Link>
+          <UserProfileMenu
+            theme={theme}
+            onShareLink={onShare}
+            showPreviewButton={false}
+          />
         )}
 
         {onAddLink && (

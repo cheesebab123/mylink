@@ -12,6 +12,7 @@ import { ThemeSwitcher } from "@/components/common/ThemeSwitcher";
 import { GoogleAuthButton } from "@/components/common/GoogleAuthButton";
 import { Toast } from "@/components/common/Toast";
 import { DynamicIcon } from "@/components/common/DynamicIcon";
+import { UserProfileMenu } from "@/components/common/UserProfileMenu";
 import { ThemeType, LinkItem, ProfileData } from "@/types";
 import {
   ArrowLeft,
@@ -217,7 +218,19 @@ export default function MyPage() {
             </div>
           </div>
 
-          <div className="flex items-center justify-end">
+          <div className="flex items-center justify-between gap-2 pt-1 pb-2">
+            <UserProfileMenu
+              theme={currentTheme}
+              onShareLink={() => {
+                if (typeof window !== "undefined") {
+                  const baseUrl = window.location.origin;
+                  const u = profile.username || profile.handle?.replace(/^@/, "").toLowerCase();
+                  const url = u ? `${baseUrl}/?u=${encodeURIComponent(u)}` : baseUrl;
+                  navigator.clipboard.writeText(url);
+                  showToast("프로필 링크를 복사했어요");
+                }
+              }}
+            />
             <GoogleAuthButton theme={currentTheme} />
           </div>
         </header>
